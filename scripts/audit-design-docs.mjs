@@ -53,9 +53,9 @@ for (const doc of authoritativeDocs) {
   const content = fs.readFileSync(full, 'utf8');
   const head = content.split(/\r?\n/).slice(0, 12).join('\n');
   if (v4RequiredDocs.has(doc)) {
-    check(/4\.0\.0|design-v4\.0/.test(head), `Version header not upgraded to v4.0.0 in ${doc}`);
+    check(/4\.\d+\.\d+|design-v4\.\d/.test(head), `Version header not upgraded to v4.x in ${doc}`);
   } else {
-    check(/3\.0\.0|4\.0\.0|design-v[34]\.0/.test(head), `Version header not upgraded to v3/v4 in ${doc}`);
+    check(/[34]\.\d+\.\d+|design-v[34]\.\d/.test(head), `Version header not upgraded to v3/v4 in ${doc}`);
   }
   check(!/勝情配乐|史实铆点/.test(content), `Found legacy typo in ${doc}`);
   check(!/current-schema-4|当前文字版\s*`?v0\.7\.1`?/.test(content), `Found stale v0.7.1 / schema-4 claim in ${doc}`);
