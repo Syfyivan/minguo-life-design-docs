@@ -12,6 +12,7 @@ const authoritativeDocs = [
   '十八类出生家庭与四十八人生领域.md',
   '四十八领域转入转出与后半生承接矩阵.md',
   '正式制作交接清单.md',
+  '弹性四季时间轴、城埠自由沙盒与危机微距设计.md',
   '经济账本、币制通胀与企业经营数值设计.md',
   '核心玩法节奏、多回合目标与趣味性设计.md',
   '主体自主决策与动态关系网设计.md',
@@ -36,14 +37,26 @@ function check(condition, message) {
   if (!condition) errors.push(message);
 }
 
-// 1. All authoritative docs exist and declare v3.0.0
+// 1. All authoritative docs exist and declare v3.0.0 / v4.0.0
+const v4RequiredDocs = new Set([
+  '当前权威设计.md',
+  '数值与数据规范.md',
+  '正式制作交接清单.md',
+  '弹性四季时间轴、城埠自由沙盒与危机微距设计.md',
+  '核心玩法节奏、多回合目标与趣味性设计.md',
+  '文字版与正式版UI-UX信息架构规范.md',
+]);
 for (const doc of authoritativeDocs) {
   const full = path.join(root, doc);
   check(fs.existsSync(full), `Missing authoritative doc: ${doc}`);
   if (!fs.existsSync(full)) continue;
   const content = fs.readFileSync(full, 'utf8');
   const head = content.split(/\r?\n/).slice(0, 12).join('\n');
-  check(/3\.0\.0|design-v3\.0/.test(head), `Version header not upgraded to v3.0.0 in ${doc}`);
+  if (v4RequiredDocs.has(doc)) {
+    check(/4\.0\.0|design-v4\.0/.test(head), `Version header not upgraded to v4.0.0 in ${doc}`);
+  } else {
+    check(/3\.0\.0|4\.0\.0|design-v[34]\.0/.test(head), `Version header not upgraded to v3/v4 in ${doc}`);
+  }
   check(!/勝情配乐|史实铆点/.test(content), `Found legacy typo in ${doc}`);
   check(!/current-schema-4|当前文字版\s*`?v0\.7\.1`?/.test(content), `Found stale v0.7.1 / schema-4 claim in ${doc}`);
 }
@@ -104,4 +117,4 @@ if (errors.length) {
   process.exit(1);
 }
 
-console.log(`Design docs audit PASSED (${authoritativeDocs.length} authoritative v3.0.0 docs, 18 families, 48 domains, 0 broken links, 0 stale contradictions).`);
+console.log(`Design docs audit PASSED (${authoritativeDocs.length} authoritative v4.0.0/v3.0.0 docs, 18 families, 48 domains, 0 broken links, 0 stale contradictions).`);
