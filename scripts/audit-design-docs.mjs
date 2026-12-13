@@ -37,14 +37,16 @@ function check(condition, message) {
   if (!condition) errors.push(message);
 }
 
-// 1. All authoritative docs exist and declare v3.0.0 / v4.0.0
-const v4RequiredDocs = new Set([
+// 1. All authoritative docs exist and declare v3.0.0 / v4.0.0 / v5.0.0
+const v5RequiredDocs = new Set([
   '当前权威设计.md',
   '数值与数据规范.md',
   '正式制作交接清单.md',
   '弹性四季时间轴、城埠自由沙盒与危机微距设计.md',
   '核心玩法节奏、多回合目标与趣味性设计.md',
   '文字版与正式版UI-UX信息架构规范.md',
+  '经济账本、币制通胀与企业经营数值设计.md',
+  '性别、婚家与时代处境设计.md',
 ]);
 for (const doc of authoritativeDocs) {
   const full = path.join(root, doc);
@@ -52,10 +54,10 @@ for (const doc of authoritativeDocs) {
   if (!fs.existsSync(full)) continue;
   const content = fs.readFileSync(full, 'utf8');
   const head = content.split(/\r?\n/).slice(0, 12).join('\n');
-  if (v4RequiredDocs.has(doc)) {
-    check(/4\.\d+\.\d+|design-v4\.\d/.test(head), `Version header not upgraded to v4.x in ${doc}`);
+  if (v5RequiredDocs.has(doc)) {
+    check(/5\.\d+\.\d+|design-v5\.\d/.test(head), `Version header not upgraded to v5.x in ${doc}`);
   } else {
-    check(/[34]\.\d+\.\d+|design-v[34]\.\d/.test(head), `Version header not upgraded to v3/v4 in ${doc}`);
+    check(/[345]\.\d+\.\d+|design-v[345]\.\d/.test(head), `Version header not upgraded to v3/v4/v5 in ${doc}`);
   }
   check(!/勝情配乐|史实铆点/.test(content), `Found legacy typo in ${doc}`);
   check(!/current-schema-4|当前文字版\s*`?v0\.7\.1`?/.test(content), `Found stale v0.7.1 / schema-4 claim in ${doc}`);
@@ -117,4 +119,4 @@ if (errors.length) {
   process.exit(1);
 }
 
-console.log(`Design docs audit PASSED (${authoritativeDocs.length} authoritative v4.0.0/v3.0.0 docs, 18 families, 48 domains, 0 broken links, 0 stale contradictions).`);
+console.log(`Design docs audit PASSED (${authoritativeDocs.length} authoritative v5.0.0/v4.0.0/v3.0.0 docs, 18 families, 48 domains, 0 broken links, 0 stale contradictions).`);
