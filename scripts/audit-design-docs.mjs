@@ -124,4 +124,4 @@ if (errors.length) {
   process.exit(1);
 }
 
-console.log(`Design docs audit PASSED (${authoritativeDocs.length} authoritative v5.0.0/v4.0.0/v3.0.0 docs, 18 families, 48 domains, 0 broken links, 0 stale contradictions).`);
+console.log(`Design docs audit PASSED (${authoritativeDocs.length} authoritative v6.0.0/v5.0.0/v4.0.0/v3.0.0 docs, 18 families, 48 domains, 0 broken links, 0 stale contradictions).`);
